@@ -7,6 +7,10 @@
     {
       "name": "description",
       "value": "Offline mindfulness terrarium & breathing companion on your wrist"
+    },
+    {
+      "name": "perm_motion_reason",
+      "value": "Reads daily step count locally on your watch to reward walking with dew and plant growth. Strictly offline."
     }
   ]
 }

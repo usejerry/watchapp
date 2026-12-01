@@ -3,7 +3,7 @@
     "bundleName": "com.klaus.pocketterrarium",
     "vendor": "klaus",
     "version": {
-      "code": 1000000,
+      "code": 1000001,
       "name": "1.0.0"
     }
   },
@@ -17,7 +17,12 @@
     },
     "reqPermissions": [
       {
-        "name": "ohos.permission.ACTIVITY_MOTION"
+        "name": "ohos.permission.ACTIVITY_MOTION",
+        "reason": "$string:perm_motion_reason",
+        "usedScene": {
+          "ability": [".MainAbility"],
+          "when": "inuse"
+        }
       }
     ],
     "abilities": [
