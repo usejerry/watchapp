@@ -1,0 +1,45 @@
+{
+  "app": {
+    "bundleName": "com.klaus.pocketterrarium",
+    "vendor": "klaus",
+    "version": {
+      "code": 1000000,
+      "name": "1.0.0"
+    }
+  },
+  "deviceConfig": {},
+  "module": {
+    "deviceType": ["liteWearable"],
+    "distro": {
+      "moduleName": "entry",
+      "moduleType": "entry",
+      "deliveryWithInstall": true
+    },
+    "reqPermissions": [
+      {
+        "name": "ohos.permission.ACTIVITY_MOTION"
+      }
+    ],
+    "abilities": [
+      {
+        "name": ".MainAbility",
+        "srcLanguage": "js",
+        "srcPath": "MainAbility",
+        "icon": "$media:icon",
+        "label": "$string:app_name",
+        "description": "$string:description",
+        "type": "page"
+      }
+    ],
+    "js": [
+      {
+        "name": ".MainAbility",
+        "pages": ["pages/index/index"],
+        "window": {
+          "designWidth": 466,
+          "autoDesignWidth": false
+        }
+      }
+    ]
+  }
+}

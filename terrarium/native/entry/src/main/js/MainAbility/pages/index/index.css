@@ -1,0 +1,421 @@
+.scene {
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+}
+.full {
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+}
+.shiny-star {
+  width: 24px;
+  height: 24px;
+}
+.heart-fx {
+  width: 30px;
+  height: 30px;
+}
+.rainbow-dew {
+  width: 44px;
+  height: 44px;
+}
+.raindrop {
+  width: 12px;
+  height: 20px;
+}
+.empty-spot {
+  width: 44px;
+  height: 30px;
+  border-radius: 15px;
+  border-width: 2px;
+  border-color: #c8f5e8;
+  background-color: #40ffffff;
+  justify-content: center;
+  align-items: center;
+}
+.empty-plus {
+  width: 24px;
+  height: 24px;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+}
+.dew-pill {
+  width: 68px;
+  height: 26px;
+  padding-left: 6px;
+  padding-right: 6px;
+  border-radius: 13px;
+  background-color: #d8e8fbff;
+  border-width: 1px;
+  border-color: #ffffff;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+.mini-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 3px;
+}
+.dew-pill-txt {
+  width: 38px;
+  height: 18px;
+  font-size: 13px;
+  color: #0e4a66;
+}
+.top-hud {
+  left: 153px;
+  top: 24px;
+  width: 160px;
+  height: 54px;
+  border-radius: 27px;
+  background-color: #ccdef7f4;
+  border-width: 2px;
+  border-color: #ffffff;
+  flex-direction: row;
+  align-items: center;
+  padding-left: 5px;
+  padding-right: 10px;
+}
+.diary-dot {
+  left: 300px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background-color: #ff6262;
+  border-width: 2px;
+  border-color: #ffffff;
+}
+.level-orb {
+  width: 42px;
+  height: 42px;
+  border-radius: 21px;
+  background-color: #46bce0;
+  border-width: 2px;
+  border-color: #ffffff;
+  justify-content: center;
+  align-items: center;
+  margin-right: 8px;
+}
+.level-num {
+  width: 36px;
+  height: 24px;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+}
+.currency-col {
+  width: 92px;
+  height: 42px;
+  flex-direction: column;
+  justify-content: center;
+}
+.currency-row {
+  width: 92px;
+  height: 20px;
+  flex-direction: row;
+  align-items: center;
+}
+.hud-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+}
+.hud-num {
+  width: 68px;
+  height: 20px;
+  font-size: 15px;
+  color: #163a42;
+}
+.status-pill {
+  left: 117px;
+  top: 84px;
+  width: 232px;
+  height: 28px;
+  border-radius: 14px;
+  background-color: #99102e34;
+  justify-content: center;
+  align-items: center;
+}
+.status-txt {
+  width: 220px;
+  height: 20px;
+  font-size: 13px;
+  color: #eef9f7;
+  text-align: center;
+}
+.bubble-btn {
+  width: 74px;
+  height: 74px;
+  border-radius: 37px;
+  background-color: #88d8f6ff;
+  border-width: 2px;
+  border-color: #ffffff;
+  justify-content: center;
+  align-items: center;
+}
+.btn-icon {
+  width: 46px;
+  height: 46px;
+}
+.badge-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background-color: #ff6262;
+  border-width: 2px;
+  border-color: #ffffff;
+}
+.toast-box {
+  left: 83px;
+  top: 118px;
+  width: 300px;
+  height: 36px;
+  border-radius: 18px;
+  background-color: #d90f2f36;
+  justify-content: center;
+  align-items: center;
+}
+.toast-txt {
+  width: 286px;
+  height: 24px;
+  font-size: 15px;
+  color: #ffffff;
+  text-align: center;
+}
+.modal-mask {
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  background-color: #eb0c1c22;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 38px;
+  padding-bottom: 42px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.modal-title {
+  width: 280px;
+  height: 30px;
+  font-size: 20px;
+  color: #f3fbfa;
+  text-align: center;
+}
+.tab-row {
+  width: 360px;
+  height: 34px;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+.tab-btn {
+  width: 76px;
+  height: 32px;
+  border-radius: 16px;
+  background-color: #33ffffff;
+  justify-content: center;
+  align-items: center;
+  margin-left: 4px;
+  margin-right: 4px;
+}
+.tab-txt {
+  width: 68px;
+  height: 22px;
+  font-size: 14px;
+  color: #ffffff;
+  text-align: center;
+}
+.card-row {
+  width: 418px;
+  height: 220px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.arrow-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  background-color: #2e8ee8cc;
+  border-width: 1px;
+  border-color: #66b8f5e0;
+  justify-content: center;
+  align-items: center;
+}
+.arrow-icon {
+  width: 28px;
+  height: 28px;
+}
+.card-center {
+  width: 290px;
+  height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.card-img {
+  width: 118px;
+  height: 118px;
+  margin-bottom: 10px;
+}
+.card-name {
+  width: 276px;
+  height: 32px;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.card-meta {
+  width: 276px;
+  height: 46px;
+  font-size: 13px;
+  color: #8ee8cc;
+  text-align: center;
+}
+.modal-footer {
+  width: 260px;
+  height: 50px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+.action-btn {
+  width: 186px;
+  height: 46px;
+  border-radius: 23px;
+  background-color: #3ec49b;
+  justify-content: center;
+  align-items: center;
+  margin-right: 12px;
+}
+.action-txt {
+  width: 176px;
+  height: 24px;
+  font-size: 16px;
+  color: #062118;
+  text-align: center;
+}
+.close-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 23px;
+  background-color: #2effffff;
+  border-width: 1px;
+  border-color: #55ffffff;
+  justify-content: center;
+  align-items: center;
+}
+.close-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* 每日生态微日记浮层 */
+.diary-mask {
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  background-color: #f00b1e24;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 46px;
+  padding-bottom: 46px;
+}
+.diary-title {
+  width: 260px;
+  height: 30px;
+  font-size: 20px;
+  color: #f4fcfa;
+  text-align: center;
+}
+.diary-card {
+  width: 344px;
+  height: 210px;
+  border-radius: 26px;
+  background-color: #248ee8cc;
+  border-width: 1px;
+  border-color: #559ff0d6;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.diary-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+}
+.diary-body {
+  width: 300px;
+  height: 68px;
+  font-size: 16px;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.diary-sub {
+  width: 280px;
+  height: 24px;
+  font-size: 13px;
+  color: #ffe999;
+  text-align: center;
+}
+
+/* 15 秒静心呼吸蒙层 */
+.breath-mask {
+  left: 0px;
+  top: 0px;
+  width: 466px;
+  height: 466px;
+  background-color: #f2081c26;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 44px;
+  padding-bottom: 44px;
+}
+.breath-title {
+  width: 220px;
+  height: 30px;
+  font-size: 20px;
+  color: #dff9f3;
+  text-align: center;
+}
+.breath-stage {
+  width: 210px;
+  height: 210px;
+  justify-content: center;
+  align-items: center;
+}
+.breath-ring {
+  background-color: #445ce6c8;
+  border-width: 3px;
+  border-color: #9ff5e2;
+  justify-content: center;
+  align-items: center;
+}
+.breath-sec {
+  width: 80px;
+  height: 38px;
+  font-size: 28px;
+  color: #ffffff;
+  text-align: center;
+}
+.breath-cue {
+  width: 280px;
+  height: 28px;
+  font-size: 17px;
+  color: #9bf2db;
+  text-align: center;
+}

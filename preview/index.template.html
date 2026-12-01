@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ede8de">
+  <title>水豚泡汤</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #302f28;
+      --paper: #ede8de;
+      --dial: min(61vh, 74vw, 470px);
+      --dial: min(61svh, 74vw, 470px);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 48% 36%, #f8f5ee, var(--paper) 67%, #e3ded3);
+    }
+    main {
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(22px, 4vh, 50px) 12px;
+      gap: clamp(16px, 3vh, 32px);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+    }
+    .spring {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid #a66543;
+      border-radius: 6px 5px 7px 5px;
+      color: #955437;
+      font: 26px/1 "Hiragino Sans", "Apple Symbols", sans-serif;
+      transform: rotate(-4deg);
+    }
+    h1 {
+      margin: 0;
+      font: 500 clamp(30px, 5vw, 42px)/1.2 "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      letter-spacing: .12em;
+    }
+    .watch {
+      width: calc(var(--dial) * 1.13);
+      height: calc(var(--dial) * 1.22);
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+    .strap {
+      position: absolute;
+      inset: 0 28%;
+      z-index: -1;
+      border: 1px solid #393a36;
+      border-radius: 14% / 5%;
+      background: linear-gradient(90deg, #292b27, #454740 12%, #41433d 48%, #383a35 87%, #222420);
+      box-shadow: inset 0 3px 3px #ffffff16, inset 0 -3px 3px #0003;
+    }
+    .case {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 89%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(from -50deg, #65665f, #383a36 22%, #666860 31%, #31332f 42%, #181a18 56%, #4a4b46 76%, #32332f 90%, #65665f);
+      border: 1px solid #343631;
+      box-shadow: inset 0 2px 2px #ffffff42, inset 0 -2px 2px #0f100fb3,
+                  0 8px 11px -7px #27281f85, 0 22px 29px -17px #44443880;
+    }
+    .case::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -2.7%;
+      top: 33.5%;
+      width: 9%;
+      height: 9.5%;
+      border: 1px solid #373832;
+      border-radius: 32%;
+      background: repeating-linear-gradient(0deg, #4e5049 0 2px, #666860 2px 3px);
+      transform: rotate(-15deg);
+    }
+    .display {
+      width: 92.5%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 50%;
+      border: max(3px, calc(var(--dial) * .012)) solid #131513;
+      box-shadow: 0 0 0 1px #65655e, 0 1px 0 2px #ffffff18;
+      background: #30362f;
+      position: relative;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cue {
+      position: absolute;
+      left: 46%;
+      top: 30%;
+      width: 19%;
+      height: 18%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px dashed #fff7d594;
+      pointer-events: none;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .actions button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 7px clamp(8px, 2vw, 15px);
+      border: 1px solid #c9c3b5;
+      border-radius: 30px;
+      color: #494b40;
+      background: #faf7f080;
+      font: inherit;
+      font-size: clamp(12px, 2.8vw, 14px);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .actions button::before {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      background: var(--swatch);
+      border-radius: 50%;
+    }
+    [data-action="orange"] { --swatch: #cf8033; }
+    [data-action="pet"] { --swatch: #a47b50; }
+    [data-action="water"] { --swatch: #5b8c80; }
+    .actions button:focus-visible { outline: 2px solid #725832; outline-offset: 2px; }
+    .actions button[aria-disabled="true"] { color: #77786c; cursor: default; }
+    @media (hover: hover) {
+      .actions button:hover:not([aria-disabled="true"]) { background: #fffcf5; border-color: #9f9989; }
+    }
+    .error { margin: 0; font-size: 13px; color: #803c2d; }
+    .error:empty { display: none; }
+    @media (max-width: 560px) {
+      :root { --dial: min(82vw, 53svh); }
+      main { gap: 27px; }
+      .spring { width: 27px; height: 27px; font-size: 22px; }
+    }
+    @media (max-height: 450px) and (orientation: landscape) {
+      main { gap: 10px; padding: 14px; }
+      :root { --dial: 53svh; }
+      h1 { font-size: 26px; }
+      .spring { width: 24px; height: 24px; font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="spring" aria-hidden="true">♨︎</span>
+      <h1>水豚泡汤</h1>
+    </header>
+    <div class="watch">
+      <div class="strap" aria-hidden="true"></div>
+      <div class="case">
+        <div class="display">
+          <canvas id="scene" width="466" height="466" role="img" aria-label="水豚头顶橘子，在温泉里泡汤；也可以使用表盘下方的互动按钮"></canvas>
+          <span class="cue" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <div class="actions" role="group" aria-label="温泉互动">
+      <button type="button" data-action="orange" disabled>推橘子</button>
+      <button type="button" data-action="pet" disabled>摸摸脸</button>
+      <button type="button" data-action="water" disabled>点水面唤小鸭</button>
+    </div>
+    <p class="error" role="status"></p>
+  </main>
+  <script>
+    /* POND_LOGIC */
+    const art = /* EMBEDDED_ART */{};
+    const canvas = document.getElementById('scene');
+    const context = canvas.getContext('2d', { alpha: false });
+    const controls = document.querySelector('.actions');
+    const buttons = [...controls.querySelectorAll('button')];
+    const waterButton = controls.querySelector('[data-action="water"]');
+    function image(src) {
+      const frame = new Image();
+      frame.src = src;
+      return frame;
+    }
+    const orange = art.orange.map(image);
+    const pet = [orange[0], ...art.pet.map(image)];
+    const ducks = { left: image(art.left), right: image(art.right) };
+
+    let ready = false;
+    let action = '';
+    let actionStart = 0;
+    let trip = null;
+    let duck = null;
+    let duckStart = 0;
+    let lastWaterX = 466;
+    let timer = 0;
+    let pausedAt = null;
+
+    function queueFrame() {
+      if (!timer && pausedAt === null) timer = requestAnimationFrame(render);
+    }
+    function setAction(name) {
+      action = name;
+      for (const button of buttons) {
+        if (button === waterButton) continue;
+        if (name) button.setAttribute('aria-disabled', 'true');
+        else button.removeAttribute('aria-disabled');
+      }
+    }
+    function render(now) {
+      timer = 0;
+      let frame = orange[0];
+      if (action) {
+        const index = Math.max(0, Math.floor((now - actionStart) * 16 / 1000));
+        if (action === 'orange' && index < orange.length) frame = orange[index];
+        else if (action === 'pet' && index < PET_SEQUENCE.length) frame = pet[PET_SEQUENCE[index]];
+        else setAction('');
+      }
+      context.drawImage(frame, 0, 0, canvas.width, canvas.height);
+      if (trip) {
+        duck = duckAt(trip, Math.max(0, now - duckStart));
+        if (duck.done) trip = null;
+      }
+      if (duck) context.drawImage(duck.left ? ducks.left : ducks.right, duck.x - 38, duck.y - 32, 76, 64);
+      if (action || trip) queueFrame();
+    }
+    function interact(name, x, y) {
+      if (!name || !ready || pausedAt !== null) return;
+      const now = performance.now();
+      if (name === 'water') {
+        if (trip) duck = duckAt(trip, now - duckStart);
+        trip = swimTo(duck, x, y);
+        duckStart = now;
+        lastWaterX = x;
+        waterButton.textContent = '再点水面换方向';
+      } else {
+        if (action) return;
+        setAction(name);
+        actionStart = now;
+      }
+      document.querySelector('.cue').hidden = true;
+      queueFrame();
+    }
+    function point(event) {
+      const bounds = canvas.getBoundingClientRect();
+      return {
+        x: (event.clientX - bounds.left) * canvas.width / bounds.width,
+        y: (event.clientY - bounds.top) * canvas.height / bounds.height,
+      };
+    }
+    canvas.addEventListener('click', event => {
+      const { x, y } = point(event);
+      interact(hitAt(x, y), x, y);
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const { x, y } = point(event);
+      canvas.style.cursor = hitAt(x, y) ? 'pointer' : 'default';
+    });
+    controls.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (button) interact(button.dataset.action, lastWaterX < 233 ? 350 : 116, 375);
+    });
+    function pause() {
+      if (pausedAt !== null) return;
+      pausedAt = performance.now();
+      cancelAnimationFrame(timer);
+      timer = 0;
+    }
+    function resume() {
+      if (pausedAt === null || document.hidden) return;
+      const elapsed = performance.now() - pausedAt;
+      if (action) actionStart += elapsed;
+      if (trip) duckStart += elapsed;
+      pausedAt = null;
+      if (ready && (action || trip)) queueFrame();
+    }
+    document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+    window.addEventListener('pagehide', pause);
+    window.addEventListener('pageshow', resume);
+
+    async function prepare() {
+      try {
+        await orange[0].decode();
+        context.drawImage(orange[0], 0, 0, canvas.width, canvas.height);
+        await Promise.all([...orange.slice(1), ...pet.slice(1), ducks.left, ducks.right].map(frame => frame.decode()));
+        ready = true;
+        for (const button of buttons) button.disabled = false;
+      } catch {
+        document.querySelector('.error').textContent = '画面载入失败，请重新打开文件';
+      }
+    }
+    prepare();
+  </script>
+</body>
+</html>

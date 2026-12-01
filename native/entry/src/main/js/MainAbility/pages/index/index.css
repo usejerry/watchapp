@@ -1,0 +1,15 @@
+.scene {
+  width: 100%;
+  height: 100%;
+  background-color: #101613;
+}
+.art {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.duck {
+  width: 76px;
+  height: 64px;
+}

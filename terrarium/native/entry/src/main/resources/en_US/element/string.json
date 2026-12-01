@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pocket Terrarium"
+    },
+    {
+      "name": "description",
+      "value": "Offline mindfulness terrarium & breathing companion on your wrist"
+    }
+  ]
+}

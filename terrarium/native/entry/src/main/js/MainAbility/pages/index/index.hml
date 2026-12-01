@@ -1,0 +1,224 @@
+<stack class="scene">
+  <!-- 1. 昼/夜生态瓶底图 -->
+  <image class="full" src="{{ bgSrc }}"></image>
+
+  <!-- 2. 微景观摆件 -->
+  <image if="{{ decorVisible }}" src="{{ decorSrc }}"
+         style="left: {{ decorX }}px; top: {{ decorY }}px; width: {{ decorSize }}px; height: {{ decorSize }}px;"></image>
+
+  <!-- 3. 右后高台 (slot 3) -->
+  <div if="{{ !s3Has }}" class="empty-spot" style="left: 274px; top: 174px;" @click="openShopForSlot(3)">
+    <text class="empty-plus">+</text>
+  </div>
+  <image if="{{ s3Has }}" src="{{ s3Src }}"
+         style="left: {{ s3X }}px; top: {{ s3Y }}px; width: {{ s3W }}px; height: {{ s3H }}px;"
+         @click="tapSlot(3)"></image>
+  <image if="{{ s3Shiny }}" class="shiny-star" src="/common/img/ui_star.png"
+         style="left: {{ s3StarX }}px; top: {{ s3Y }}px;"></image>
+  <div if="{{ s3Bub }}" class="dew-pill" style="left: 292px; top: 128px;" @click="tapSlot(3)">
+    <image class="mini-icon" src="{{ s3BubIcon }}"></image>
+    <text class="dew-pill-txt">{{ s3BubTxt }}</text>
+  </div>
+
+  <!-- 4. 中央主位 (slot 1) -->
+  <div if="{{ !s1Has }}" class="empty-spot" style="left: 196px; top: 226px;" @click="openShopForSlot(1)">
+    <text class="empty-plus">+</text>
+  </div>
+  <image if="{{ s1Has }}" src="{{ s1Src }}"
+         style="left: {{ s1X }}px; top: {{ s1Y }}px; width: {{ s1W }}px; height: {{ s1H }}px;"
+         @click="tapSlot(1)"></image>
+  <image if="{{ s1Shiny }}" class="shiny-star" src="/common/img/ui_star.png"
+         style="left: {{ s1StarX }}px; top: {{ s1Y }}px;"></image>
+  <div if="{{ s1Bub }}" class="dew-pill" style="left: 158px; top: 146px;" @click="tapSlot(1)">
+    <image class="mini-icon" src="{{ s1BubIcon }}"></image>
+    <text class="dew-pill-txt">{{ s1BubTxt }}</text>
+  </div>
+
+  <!-- 5. 左前苔坡 (slot 0) -->
+  <div if="{{ !s0Has }}" class="empty-spot" style="left: 114px; top: 248px;" @click="openShopForSlot(0)">
+    <text class="empty-plus">+</text>
+  </div>
+  <image if="{{ s0Has }}" src="{{ s0Src }}"
+         style="left: {{ s0X }}px; top: {{ s0Y }}px; width: {{ s0W }}px; height: {{ s0H }}px;"
+         @click="tapSlot(0)"></image>
+  <image if="{{ s0Shiny }}" class="shiny-star" src="/common/img/ui_star.png"
+         style="left: {{ s0StarX }}px; top: {{ s0Y }}px;"></image>
+  <div if="{{ s0Bub }}" class="dew-pill" style="left: 98px; top: 186px;" @click="tapSlot(0)">
+    <image class="mini-icon" src="{{ s0BubIcon }}"></image>
+    <text class="dew-pill-txt">{{ s0BubTxt }}</text>
+  </div>
+
+  <!-- 6. 右前溪石 (slot 2) -->
+  <div if="{{ !s2Has }}" class="empty-spot" style="left: 308px; top: 248px;" @click="openShopForSlot(2)">
+    <text class="empty-plus">+</text>
+  </div>
+  <image if="{{ s2Has }}" src="{{ s2Src }}"
+         style="left: {{ s2X }}px; top: {{ s2Y }}px; width: {{ s2W }}px; height: {{ s2H }}px;"
+         @click="tapSlot(2)"></image>
+  <image if="{{ s2Shiny }}" class="shiny-star" src="/common/img/ui_star.png"
+         style="left: {{ s2StarX }}px; top: {{ s2Y }}px;"></image>
+  <div if="{{ s2Bub }}" class="dew-pill" style="left: 318px; top: 186px;" @click="tapSlot(2)">
+    <image class="mini-icon" src="{{ s2BubIcon }}"></image>
+    <text class="dew-pill-txt">{{ s2BubTxt }}</text>
+  </div>
+
+  <!-- 7. 自主动画小生物层（常驻3只 + 主题/稀有隐藏访客3只） -->
+  <image if="{{ bugVis }}" src="{{ bugSrc }}"
+         style="left: {{ bugX }}px; top: {{ bugY }}px; width: {{ bugW }}px; height: {{ bugH }}px;"
+         @click="tapCritter('ladybug')"></image>
+  <image if="{{ snailVis }}" src="{{ snailSrc }}"
+         style="left: {{ snailX }}px; top: {{ snailY }}px; width: {{ snailW }}px; height: {{ snailH }}px;"
+         @click="tapCritter('crystal_snail')"></image>
+  <image if="{{ frogVis }}" src="{{ frogSrc }}"
+         style="left: {{ frogX }}px; top: {{ frogY }}px; width: {{ frogW }}px; height: {{ frogH }}px;"
+         @click="tapCritter('tree_frog')"></image>
+  <image if="{{ geckoVis }}" src="{{ geckoSrc }}"
+         style="left: {{ geckoX }}px; top: {{ geckoY }}px; width: {{ geckoW }}px; height: {{ geckoH }}px;"
+         @click="tapCritter('sand_gecko')"></image>
+  <image if="{{ flyVis }}" src="{{ flySrc }}"
+         style="left: {{ flyX }}px; top: {{ flyY }}px; width: {{ flyW }}px; height: {{ flyH }}px;"
+         @click="tapCritter('firefly')"></image>
+  <image if="{{ bflyVis }}" src="{{ bflySrc }}"
+         style="left: {{ bflyX }}px; top: {{ bflyY }}px; width: {{ bflyW }}px; height: {{ bflyH }}px;"
+         @click="tapCritter('sakura_butterfly')"></image>
+
+  <!-- 7.5 逗宠开心爱心特效 -->
+  <image if="{{ heartVis }}" class="heart-fx" src="/common/img/ui_heart.png"
+         style="left: {{ heartX }}px; top: {{ heartY }}px;"></image>
+
+  <!-- 7.6 限时彩虹露珠奇遇（4 帧闪烁星光序列帧） -->
+  <image if="{{ rainbowVis }}" class="rainbow-dew" src="{{ rainbowSrc }}"
+         style="left: {{ rainbowX }}px; top: {{ rainbowY }}px;"
+         @click="tapRainbowDew"></image>
+
+  <!-- 7.7 微型阵雨粒子（4 颗轻量雨滴） -->
+  <image if="{{ rainVis }}" class="raindrop" src="/common/img/ui_raindrop.png"
+         style="left: 118px; top: {{ rainY0 }}px;"></image>
+  <image if="{{ rainVis }}" class="raindrop" src="/common/img/ui_raindrop.png"
+         style="left: 196px; top: {{ rainY1 }}px;"></image>
+  <image if="{{ rainVis }}" class="raindrop" src="/common/img/ui_raindrop.png"
+         style="left: 274px; top: {{ rainY2 }}px;"></image>
+  <image if="{{ rainVis }}" class="raindrop" src="/common/img/ui_raindrop.png"
+         style="left: 342px; top: {{ rainY3 }}px;"></image>
+
+  <!-- 8. 玻璃雾气层（雾气>=25%显现，点击可直接擦除） -->
+  <image if="{{ fogVisible }}" class="full" src="/common/img/fog_overlay.png" @click="tapCare"></image>
+
+  <!-- 9. 顶部弧形状态胶囊（点击查看今日生态日记） -->
+  <div class="top-hud" @click="openDiary">
+    <div class="level-orb">
+      <text class="level-num">{{ levelText }}</text>
+    </div>
+    <div class="currency-col">
+      <div class="currency-row">
+        <image class="hud-icon" src="/common/img/ui_dew.png"></image>
+        <text class="hud-num">{{ dewText }}</text>
+      </div>
+      <div class="currency-row">
+        <image class="hud-icon" src="/common/img/ui_crystal.png"></image>
+        <text class="hud-num">{{ crystalText }}</text>
+      </div>
+    </div>
+  </div>
+  <div if="{{ diaryDot }}" class="diary-dot"></div>
+
+  <!-- 湿度 / 羁绊共鸣状态条（点击进入 15 秒静心呼吸） -->
+  <div if="{{ showStatus }}" class="status-pill"
+       style="background-color: {{ hasSynergy ? '#cc2d5a42' : '#99102e34' }};"
+       @click="openBreath">
+    <text class="status-txt" style="color: {{ hasSynergy ? '#ffe999' : '#eef9f7' }};">{{ statusText }}</text>
+  </div>
+
+  <!-- 10. 底部弧形 3 颗玻璃泡泡按钮 -->
+  <div class="bubble-btn" style="left: 74px; top: 338px;" @click="openShop">
+    <image class="btn-icon" src="/common/img/ui_shop.png"></image>
+  </div>
+  <div class="bubble-btn" style="left: 196px; top: 374px;" @click="openDecor">
+    <image class="btn-icon" src="/common/img/ui_decor.png"></image>
+  </div>
+  <div class="bubble-btn" style="left: 318px; top: 338px;" @click="tapCare">
+    <image class="btn-icon" src="{{ careIcon }}"></image>
+  </div>
+  <div if="{{ careBadge }}" class="badge-dot" style="left: 376px; top: 342px;"></div>
+
+  <!-- 11. 飘字反馈提示 -->
+  <div if="{{ toastVisible }}" class="toast-box">
+    <text class="toast-txt">{{ toastText }}</text>
+  </div>
+
+  <!-- 12. 圆屏二级浮层（图鉴商店 / 生态箱：摆件·瓶子·访客·羁绊） -->
+  <div if="{{ modalOpen }}" class="modal-mask">
+    <text class="modal-title">{{ modalTitle }}</text>
+
+    <div if="{{ modalMode === 'decor' }}" class="tab-row">
+      <div class="tab-btn" style="background-color: {{ decorTab === 'decor' ? '#47c79f' : '#33ffffff' }};" @click="switchDecorTab('decor')">
+        <text class="tab-txt">{{ tabDecor }}</text>
+      </div>
+      <div class="tab-btn" style="background-color: {{ decorTab === 'theme' ? '#47c79f' : '#33ffffff' }};" @click="switchDecorTab('theme')">
+        <text class="tab-txt">{{ tabTheme }}</text>
+      </div>
+      <div class="tab-btn" style="background-color: {{ decorTab === 'critter' ? '#47c79f' : '#33ffffff' }};" @click="switchDecorTab('critter')">
+        <text class="tab-txt">{{ tabCritter }}</text>
+      </div>
+      <div class="tab-btn" style="background-color: {{ decorTab === 'synergy' ? '#47c79f' : '#33ffffff' }};" @click="switchDecorTab('synergy')">
+        <text class="tab-txt">{{ tabSynergy }}</text>
+      </div>
+    </div>
+
+    <div class="card-row">
+      <div class="arrow-btn" @click="prevCard">
+        <image class="arrow-icon" src="/common/img/ui_prev.png"></image>
+      </div>
+      <div class="card-center">
+        <image class="card-img" src="{{ cardImg }}"></image>
+        <text class="card-name">{{ cardName }}</text>
+        <text class="card-meta">{{ cardMeta }}</text>
+      </div>
+      <div class="arrow-btn" @click="nextCard">
+        <image class="arrow-icon" src="/common/img/ui_next.png"></image>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="action-btn" style="background-color: {{ cardDisabled ? '#4d5e59' : '#3ec49b' }};" @click="confirmCard">
+        <text class="action-txt">{{ cardBtnText }}</text>
+      </div>
+      <div class="close-btn" @click="closeModal">
+        <image class="close-icon" src="/common/img/ui_close.png"></image>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. 每日生态微日记浮层 -->
+  <div if="{{ diaryOpen }}" class="diary-mask">
+    <text class="diary-title">{{ diaryTitle }}</text>
+    <div class="diary-card">
+      <image class="diary-icon" src="/common/img/ui_rainbow_dew.png"></image>
+      <text class="diary-body">{{ diaryText }}</text>
+      <text class="diary-sub">{{ diarySub }}</text>
+    </div>
+    <div class="modal-footer">
+      <div class="action-btn" style="background-color: #3ec49b;" @click="claimDiary">
+        <text class="action-txt">{{ diaryBtnText }}</text>
+      </div>
+      <div class="close-btn" @click="closeDiary">
+        <image class="close-icon" src="/common/img/ui_close.png"></image>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14. 15 秒静心呼吸放松浮层 -->
+  <div if="{{ breathOpen }}" class="breath-mask">
+    <text class="breath-title">{{ breathTitle }}</text>
+    <div class="breath-stage">
+      <div class="breath-ring"
+           style="width: {{ breathSize }}px; height: {{ breathSize }}px; border-radius: {{ breathRadius }}px;">
+        <text class="breath-sec">{{ breathSecText }}</text>
+      </div>
+    </div>
+    <text class="breath-cue">{{ breathCue }}</text>
+    <div class="close-btn" @click="closeBreath">
+      <image class="close-icon" src="/common/img/ui_close.png"></image>
+    </div>
+  </div>
+</stack>

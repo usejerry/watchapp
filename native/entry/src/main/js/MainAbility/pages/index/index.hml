@@ -1,0 +1,9 @@
+<stack class="scene">
+  <image class="art" src="/common/frames/f00.jpg"></image>
+  <image-animator show="{{ action === 'orange' }}" fixedsize="false" class="art" ref="orange"
+                  images="{{ orangeFrames }}" duration="3000ms" iteration="1" fillmode="forwards"></image-animator>
+  <image-animator show="{{ action === 'pet' }}" fixedsize="false" class="art" ref="pet"
+                  images="{{ petFrames }}" duration="1000ms" iteration="1" fillmode="forwards"></image-animator>
+  <image if="{{ duckVisible }}" class="duck" src="{{ duckImage }}" style="left: {{ duckX }}; top: {{ duckY }};"></image>
+  <div class="art" @click="tap"></div>
+</stack>
